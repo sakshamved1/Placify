@@ -123,7 +123,7 @@ const ResumeManagement = () => {
             <div className="relative w-36 h-36 flex items-center justify-center mt-2">
               <svg className="w-full h-full transform -rotate-90">
                 {/* Background track circle */}
-                <circle cx="72" cy="72" r="60" fill="transparent" stroke="rgba(255,255,255,0.03)" strokeWidth="6" />
+                <circle cx="72" cy="72" r="60" fill="transparent" stroke="rgba(103,65,245,0.14)" strokeWidth="6" />
                 {/* Foreground active stroke */}
                 <circle
                   cx="72"

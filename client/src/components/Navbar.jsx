@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { Bell, LogOut, User as UserIcon, Briefcase, FileText, CheckSquare, Layers, Menu, X, Check, Globe } from 'lucide-react';
+import { Bell, LogOut, User as UserIcon, Briefcase, FileText, CheckSquare, Layers, Menu, X, Check, Globe, CircleHelp } from 'lucide-react';
+import PlacifyMark from './PlacifyMark';
 
 const Navbar = () => {
   const { user, logout, notifications, markNotifRead, markAllNotifsRead } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
+  const isPublicPage = !user && ['/', '/login', '/verify-email', '/reset-password'].includes(location.pathname);
   const [showNotifications, setShowNotifications] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -17,11 +19,16 @@ const Navbar = () => {
     navigate('/login');
   };
 
+  const handleReplayTour = () => {
+    setMobileMenuOpen(false);
+    navigate('/dashboard?tour=1');
+  };
+
   const getLinks = () => {
     if (!user) {
+      if (location.pathname !== '/') return [];
       return [
         { label: 'Overview', path: '/' },
-        { label: 'Statistics', path: '/#stats' },
         { label: 'Features', path: '/#features' },
       ];
     }
@@ -52,16 +59,16 @@ const Navbar = () => {
   const links = getLinks();
 
   return (
-    <nav className="sticky top-4 left-0 right-0 z-40 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <nav className={`sticky top-4 left-0 right-0 z-40 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${
+      isPublicPage ? 'public-nav' : user ? 'workspace-nav' : ''
+    }`}>
       <div className="glass-panel rounded-2xl border-white/10 px-6 py-3 flex items-center justify-between shadow-lg">
         
         {/* Logo */}
-          <span 
-            className="font-heading font-extrabold text-xl tracking-tight transition-all duration-300 hover:opacity-90"
-            style={{ color: '#B985FC' }}
-          >
-            Placify
-          </span>
+          <Link to="/" className={`font-heading font-bold text-xl tracking-tight transition-all duration-300 hover:opacity-90 ${isPublicPage ? 'public-nav-brand' : ''}`}>
+            {(isPublicPage || user) && <PlacifyMark className="placify-logo-mark" />}
+            <span>Placify</span>
+          </Link>
 
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex items-center gap-4 mx-10">
@@ -87,7 +94,7 @@ const Navbar = () => {
                     }
                   }
                 }}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 flex items-center gap-1.5 border ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 flex items-center gap-1.5 border public-nav-link workspace-nav-link ${
                   isActive
                     ? 'bg-indigo-500/10 border-indigo-500/25 text-indigo-300 shadow-[0_0_15px_rgba(99,102,241,0.05)]'
                     : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-white/[0.03]'
@@ -104,6 +111,17 @@ const Navbar = () => {
         <div className="flex items-center gap-4">
           {user ? (
             <>
+              <button
+                type="button"
+                onClick={handleReplayTour}
+                className="workspace-tour-trigger"
+                title="Replay guided tour"
+                aria-label="Replay guided tour"
+              >
+                <CircleHelp className="w-4 h-4" />
+                <span>Tour</span>
+              </button>
+
               {/* Notification Icon */}
               <div className="relative">
                 <button
@@ -166,40 +184,48 @@ const Navbar = () => {
 
               {/* User Identity Profile / Log Out */}
               <div className="hidden sm:flex items-center gap-3 border-l border-white/10 pl-4">
-                <div className="flex flex-col text-right">
+                <div className="flex flex-col text-center">
                   <span className="text-xs font-semibold text-white">{user.name}</span>
                   <span className="text-[10px] text-slate-400 font-medium capitalize">{user.role}</span>
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="p-2 rounded-xl text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-all"
+                  className="p-2 rounded-xl text-sm bg-white flex gap-2 text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-all"
                   title="Logout"
-                >
+                > 
                   <LogOut className="w-5 h-5" />
                 </button>
               </div>
             </>
           ) : (
             <div className="hidden md:flex items-center gap-3">
-              <Link
-                to="/login"
-                className="px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors"
-              >
-                Sign In
-              </Link>
-              <Link
-                to="/login?register=true"
-                className="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-primary to-brand-secondary text-white hover:opacity-90 shadow-md shadow-indigo-500/10 transition-all hover:-translate-y-0.5"
-              >
-                Get Started
-              </Link>
+              {location.pathname !== '/' ? (
+                <Link to="/" className="px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors public-nav-signin">
+                  Back to home
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    className="px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors public-nav-signin"
+                  >
+                    Sign in
+                  </Link>
+                  <Link
+                    to="/login?register=true"
+                    className="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-primary to-brand-secondary text-white hover:opacity-90 shadow-md shadow-indigo-500/10 transition-all hover:-translate-y-0.5 public-nav-cta"
+                  >
+                    Get Started
+                  </Link>
+                </>
+              )}
             </div>
           )}
 
           {/* Mobile Menu Burger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+            className="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all public-nav-toggle"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -243,6 +269,13 @@ const Navbar = () => {
                 <span className="text-[10px] text-slate-400 capitalize">{user.role}</span>
               </div>
               <button
+                type="button"
+                onClick={handleReplayTour}
+                className="w-full px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 text-left flex items-center gap-2 transition-all"
+              >
+                <CircleHelp className="w-4 h-4" /> Replay guided tour
+              </button>
+              <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   handleLogout();
@@ -254,20 +287,32 @@ const Navbar = () => {
             </div>
           ) : (
             <div className="border-t border-white/5 pt-3 mt-1 flex flex-col gap-2">
-              <Link
-                to="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white text-center hover:bg-white/5"
-              >
-                Sign In
-              </Link>
-              <Link
-                to="/login?register=true"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-center shadow-lg shadow-indigo-500/10"
-              >
-                Get Started
-              </Link>
+              {location.pathname !== '/' ? (
+                <Link
+                  to="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white text-center hover:bg-white/5"
+                >
+                  Back to home
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white text-center hover:bg-white/5"
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    to="/login?register=true"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-center shadow-lg shadow-indigo-500/10"
+                  >
+                    Get Started
+                  </Link>
+                </>
+              )}
             </div>
           )}
         </div>

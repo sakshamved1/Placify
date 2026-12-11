@@ -1,18 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, ArrowRight, ShieldCheck, Zap, Activity, BarChart, Send, Briefcase, FileText, X } from 'lucide-react';
+import { Sparkles, ArrowRight, ShieldCheck, Zap, Activity, BarChart, Send, Briefcase, FileText, X, Bell, Search, TrendingUp, Users, Check, ChevronRight, GraduationCap } from 'lucide-react';
+import PlacifyMark from '../components/PlacifyMark';
 
 const LandingPage = () => {
   const [showTour, setShowTour] = useState(false);
   const [tourTab, setTourTab] = useState('student');
-
-  const stats = [
-    { label: 'Students Placed', value: '450+', sub: 'Last academic year' },
-    { label: 'Hiring Partners', value: '120+', sub: 'Global corporations' },
-    { label: 'Highest Package', value: '54 LPA', sub: 'From top tech giant' },
-    { label: 'Average Package', value: '14.2 LPA', sub: 'Computer engineering' },
-    { label: 'Placement Rate', value: '98.6%', sub: 'Highest in region' },
-  ];
 
   const features = [
     {
@@ -37,136 +30,115 @@ const LandingPage = () => {
     },
   ];
 
-  const companies = ['Stripe', 'Vercel', 'Figma', 'Linear', 'Notion', 'Raycast', 'Google', 'Airbnb'];
-
   return (
-    <div className="flex-1 flex flex-col pt-12">
-      {/* Hero Section */}
-      <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 text-center flex flex-col items-center">
-        {/* Glow Accent */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none" />
-
-        {/* Feature Announcement Tag */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-indigo-300 mb-8 backdrop-blur-md">
-          <Sparkles className="w-3.5 h-3.5" />
-          Introducing Placify 2.0
-        </div>
-
-        {/* Headline */}
-        <h1 className="font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl leading-tight">
-          Next-generation <span className="gradient-text">placement platform</span> for elite talent
-        </h1>
-
-        {/* Subheading */}
-        <p className="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl font-light leading-relaxed">
-          The ultimate platform for universities and recruiters. Build, parse, track, and secure dream engineering jobs with real-time websocket coordination.
-        </p>
-
-        {/* CTAs */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center gap-4">
-          <Link
-            to="/login?register=true"
-            className="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-semibold bg-gradient-to-r from-brand-primary to-brand-secondary text-white hover:opacity-90 hover:shadow-lg hover:shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 group hover:-translate-y-0.5"
-          >
-            Get Started <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-          <button
-            onClick={() => setShowTour(true)}
-            className="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-semibold bg-white/5 text-slate-200 border border-white/10 hover:bg-white/10 hover:text-white transition-all flex items-center justify-center cursor-pointer"
-          >
-            Learn More
-          </button>
-        </div>
-
-        {/* Interactive Dashboard Mockup Preview */}
-        <div className="mt-20 w-full max-w-5xl mx-auto glass-panel border-white/10 rounded-2xl p-2 shadow-2xl relative animate-float">
-          <div className="rounded-xl overflow-hidden bg-slate-950 border border-white/5 shadow-inner aspect-[16/10] relative flex flex-col p-4">
-            
-            {/* Mock Dashboard Layout */}
-            <div className="flex justify-between items-center pb-4 border-b border-white/5">
-              <div className="flex gap-2">
-                <span className="w-3 h-3 rounded-full bg-rose-500/80" />
-                <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-              </div>
-              <span className="text-[10px] text-slate-500 font-mono tracking-widest">PLACIFY DASHBOARD PREVIEW</span>
-              <div className="w-16 h-2 rounded bg-slate-800" />
+    <div className="flex-1 flex flex-col pt-12 placify-landing">
+      <section className="placify-hero">
+        <div className="placify-hero-orb placify-hero-orb-one" />
+        <div className="placify-hero-orb placify-hero-orb-two" />
+        <div className="placify-hero-layout">
+          <div className="placify-hero-copy">
+            <div className="placify-eyebrow"><Sparkles size={14} /> Your career, connected</div>
+            <h1>Find opportunities.<br /><span>Build your future.</span></h1>
+            <p className="placify-hero-description">
+              A smarter placement platform connecting students, universities, and recruiters.
+            </p>
+            <div className="placify-hero-actions">
+              <Link to="/login?register=true" className="placify-button placify-button-primary">
+                Explore Placify <ArrowRight size={17} />
+              </Link>
+              <button onClick={() => setShowTour(true)} className="placify-button placify-button-secondary">
+                <span className="placify-play-icon">▶</span> Watch demo
+              </button>
             </div>
-
-            <div className="flex-1 grid grid-cols-12 gap-4 pt-4 text-left">
-              {/* Left Mock Sidebar */}
-              <div className="col-span-3 border-r border-white/5 pr-4 flex flex-col gap-3">
-                <div className="h-4 bg-indigo-500/10 border border-indigo-500/20 rounded-lg w-full" />
-                <div className="h-4 bg-slate-800/40 rounded-lg w-4/5" />
-                <div className="h-4 bg-slate-800/40 rounded-lg w-5/6" />
-                <div className="h-4 bg-slate-800/40 rounded-lg w-2/3" />
-                <div className="mt-auto h-8 bg-slate-800/20 rounded-lg w-full" />
+            <div className="placify-social-proof">
+              <div className="placify-avatar-stack" aria-hidden="true">
+                <span className="placify-avatar"><GraduationCap size={16} /></span>
+                <span className="placify-avatar placify-avatar-2"><Briefcase size={14} /></span>
+                <span className="placify-avatar placify-avatar-3"><Users size={14} /></span>
               </div>
+              <span className="placify-proof-divider" />
+              <p>Made for every side<br /><strong>Students, teams & recruiters</strong></p>
+            </div>
+          </div>
 
-              {/* Right Mock Main Grid */}
-              <div className="col-span-9 flex flex-col gap-4">
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="p-3 bg-slate-900 border border-white/5 rounded-xl flex flex-col gap-1">
-                    <span className="text-[10px] text-slate-500">RESUME UPLOAD</span>
-                    <span className="text-sm font-semibold text-emerald-400">92% Compliance</span>
+          <div className="placify-preview-wrap" aria-label="Preview of the Placify student dashboard">
+            <div className="placify-preview-glow" />
+            <div className="placify-dashboard">
+              <aside className="placify-dashboard-sidebar">
+                <div className="placify-mini-brand"><PlacifyMark className="placify-logo-mark" /><strong>Placify</strong></div>
+                <div className="placify-sidebar-items">
+                  <span className="is-current"><Activity size={17} /></span>
+                  <span><Briefcase size={17} /></span>
+                  <span><FileText size={17} /></span>
+                  <span><BarChart size={17} /></span>
+                </div>
+                <span className="placify-sidebar-bottom"><ShieldCheck size={17} /></span>
+              </aside>
+              <div className="placify-dashboard-main">
+                <div className="placify-dashboard-topbar">
+                  <div>
+                    <span className="placify-dashboard-kicker">STUDENT OVERVIEW</span>
+                    <h2>Your career at a glance</h2>
                   </div>
-                  <div className="p-3 bg-slate-900 border border-white/5 rounded-xl flex flex-col gap-1">
-                    <span className="text-[10px] text-slate-500">APPLICATIONS</span>
-                    <span className="text-sm font-semibold text-indigo-400">12 Submitted</span>
-                  </div>
-                  <div className="p-3 bg-slate-900 border border-white/5 rounded-xl flex flex-col gap-1">
-                    <span className="text-[10px] text-slate-500">INTERVIEWS</span>
-                    <span className="text-sm font-semibold text-purple-400">2 Pending</span>
+                  <div className="placify-dashboard-tools">
+                    <span className="placify-search-pill"><Search size={13} /> Find a role</span>
+                    <span className="placify-bell"><Bell size={15} /><i /></span>
+                    <span className="placify-user-dot">S</span>
                   </div>
                 </div>
-
-                {/* Mock Chart Area */}
-                <div className="flex-1 bg-slate-900/50 border border-white/5 rounded-xl p-4 flex flex-col justify-between">
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs font-semibold text-slate-400">Weekly Application Velocity</span>
-                    <span className="text-[10px] text-emerald-400">+14% vs last week</span>
+                <div className="placify-metric-grid">
+                  <div className="placify-metric">
+                    <span className="placify-metric-icon violet"><Briefcase size={16} /></span>
+                    <small>Applications</small><strong>12</strong>
+                    <span className="placify-metric-note"><TrendingUp size={11} /> Your career, in motion</span>
+                    <svg className="placify-sparkline" viewBox="0 0 110 28" aria-hidden="true"><path d="M2 23 C18 23 16 15 29 17 S44 24 55 15 S72 17 81 9 S96 12 108 2" /></svg>
                   </div>
-                  <div className="h-32 flex items-end gap-3 pt-4 pb-2 justify-between">
-                    {[35, 60, 45, 90, 75, 110, 85, 120, 100, 140].map((height, i) => (
-                      <div key={i} className="flex-1 bg-gradient-to-t from-brand-primary to-brand-accent rounded-t" style={{ height: `${(height / 140) * 100}%` }} />
-                    ))}
+                  <div className="placify-metric">
+                    <span className="placify-metric-icon mint"><Sparkles size={16} /></span>
+                    <small>Resume readiness</small><strong>86%</strong>
+                    <span className="placify-metric-note"><Check size={11} /> Keep your profile fresh</span>
+                    <div className="placify-progress"><span /></div>
+                  </div>
+                  <div className="placify-metric">
+                    <span className="placify-metric-icon amber"><Users size={16} /></span>
+                    <small>Recommended roles</small><strong>8</strong>
+                    <span className="placify-metric-note">Picked for your skills</span>
+                    <div className="placify-role-dots"><i /><i /><i /><i /><i /></div>
+                  </div>
+                </div>
+                <div className="placify-activity-card">
+                  <div className="placify-activity-heading"><strong>Recent activity</strong><span>View all <ChevronRight size={13} /></span></div>
+                  <div className="placify-activity-row">
+                    <span className="placify-company-mark company-google">G</span>
+                    <span className="placify-company-name"><strong>Google</strong><small>Software Engineer</small></span>
+                    <span className="placify-status status-applied">Applied</span><small className="placify-time">2d ago</small>
+                  </div>
+                  <div className="placify-activity-row">
+                    <span className="placify-company-mark company-microsoft">M</span>
+                    <span className="placify-company-name"><strong>Microsoft</strong><small>Product Intern</small></span>
+                    <span className="placify-status status-review">In review</span><small className="placify-time">4d ago</small>
+                  </div>
+                  <div className="placify-activity-row">
+                    <span className="placify-company-mark company-notion">N</span>
+                    <span className="placify-company-name"><strong>Notion</strong><small>Frontend Developer</small></span>
+                    <span className="placify-status status-shortlist">Shortlisted</span><small className="placify-time">1w ago</small>
                   </div>
                 </div>
               </div>
+              <div className="placify-floating-note"><span><Zap size={16} /></span><div><strong>One step closer</strong><small>Everything you need, in one place.</small></div></div>
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Trusted Partners section */}
-      <section className="border-y border-white/5 bg-slate-950/20 py-12">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Trusted by recruiters from industry leaders</p>
-          <div className="flex flex-wrap justify-center items-center gap-x-12 gap-y-6 opacity-40 hover:opacity-60 transition-opacity">
-            {companies.map((company, index) => (
-              <span key={index} className="font-heading font-extrabold text-lg sm:text-xl text-slate-300">
-                {company}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Statistics Section */}
-      <section id="stats" className="max-w-7xl mx-auto px-4 py-20 relative">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white">Proven records of campus placements</h2>
-          <p className="text-slate-400 mt-3 font-light">We bridge the gap between academic brilliance and global professional careers.</p>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-          {stats.map((stat, idx) => (
-            <div key={idx} className="glass-card p-6 rounded-2xl flex flex-col items-center text-center">
-              <span className="font-heading text-3xl sm:text-4xl font-extrabold gradient-text leading-tight">{stat.value}</span>
-              <span className="text-xs font-semibold text-slate-200 mt-2">{stat.label}</span>
-              <span className="text-[10px] text-slate-500 mt-1 font-medium">{stat.sub}</span>
-            </div>
-          ))}
+        <div className="placify-benefit-row">
+          {[
+            { icon: Zap, title: 'AI-powered insights', text: 'Know where your resume can improve.' },
+            { icon: Briefcase, title: 'Better-fit roles', text: 'Find opportunities that fit your goals.' },
+            { icon: Activity, title: 'Progress, made clear', text: 'Keep every application on track.' },
+            { icon: ShieldCheck, title: 'Built around you', text: 'One place for your next career move.' },
+          ].map((item) => {
+            const Icon = item.icon;
+            return <div className="placify-benefit" key={item.title}><span><Icon size={19} /></span><div><strong>{item.title}</strong><small>{item.text}</small></div></div>;
+          })}
         </div>
       </section>
 
@@ -175,8 +147,8 @@ const LandingPage = () => {
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-purple-500/5 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white">Built for high speed placement tracking</h2>
-          <p className="text-slate-400 mt-3 font-light">Everything you need to streamline, track, and score your campus placement attempts.</p>
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white">A clearer path from campus to career</h2>
+          <p className="text-slate-400 mt-3 font-light">Thoughtful tools to help you prepare, discover opportunities, and stay on top of every application.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -195,31 +167,12 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="max-w-7xl mx-auto px-4 py-20 bg-slate-950/10 rounded-3xl border border-white/5 my-10 relative">
-        <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
-          <span className="font-heading text-5xl text-indigo-500/30">“</span>
-          <p className="text-lg sm:text-xl text-slate-300 italic font-light leading-relaxed">
-            Placify completely changed how we run our annual drive. The drag and drop resume ATS scoring helped our graduates optimize their cvs, and the WebSocket push notifications kept our applicants responsive. We placed 98% of our computer department in record time!
-          </p>
-          <div className="mt-6 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center font-bold text-xs text-white">
-              DM
-            </div>
-            <div className="text-left">
-              <h5 className="text-sm font-semibold text-white">Dr. Manoj Rawat</h5>
-              <span className="text-[10px] text-slate-500 font-medium">Head of Placement Cell, DIT</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Final Call to Action */}
-      <section className="relative max-w-7xl mx-auto px-4 py-24 text-center flex flex-col items-center">
+      <section className="placify-final-cta relative max-w-7xl mx-auto px-4 py-24 text-center flex flex-col items-center">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-brand-primary/10 rounded-full blur-[90px] pointer-events-none" />
         <h2 className="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-tight">Ready to land your dream role?</h2>
         <p className="mt-4 text-slate-400 font-light max-w-lg leading-relaxed text-sm">
-          Register with your student portal credentials or login as an administrator to set up database configurations.
+          Take the next step with a workspace built to bring your placement journey together.
         </p>
         <Link
           to="/login?register=true"
@@ -233,6 +186,7 @@ const LandingPage = () => {
       <footer className="mt-auto border-t border-white/5 py-8 bg-slate-950/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-2">
+            <PlacifyMark className="placify-footer-mark" />
             <span className="font-heading font-bold text-white tracking-tight">Placify</span>
             <span>&copy; {new Date().getFullYear()} Placify Inc. All rights reserved.</span>
           </div>

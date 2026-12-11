@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { useApp } from "../context/AppContext";
+import PlacifyMark from "../components/PlacifyMark";
 import {
   Mail,
   Lock,
@@ -161,43 +162,33 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col md:grid md:grid-cols-12 min-h-[calc(100vh-80px)] max-w-7xl mx-auto px-4 w-full pt-4 pb-12 gap-8 items-stretch">
+    <div className="flex-1 flex flex-col md:grid md:grid-cols-12 min-h-[calc(100vh-80px)] max-w-7xl mx-auto px-4 w-full pt-4 pb-12 gap-8 items-stretch placify-login">
       {/* Left Column: Branding Showcase */}
       <div className="hidden md:flex md:col-span-6 glass-card rounded-3xl p-10 flex-col justify-between border-white/5 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[400px] h-[300px] bg-brand-primary/10 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="flex items-center gap-2">
-          <span className="font-heading font-bold text-lg text-[#B985FC]">
-            Placify Enterprise
-          </span>
+          <PlacifyMark className="placify-login-brand-mark" />
+          <span className="font-heading font-bold text-lg placify-login-brand-name">Placify</span>
         </div>
 
         <div className="my-auto flex flex-col gap-6">
-          <h2 className="font-heading text-4xl font-extrabold text-white leading-tight">
-            Accelerate your career trajectory with{" "}
-            <span className="gradient-text">verified matchmaking</span>
+          <h2 className="font-heading text-4xl font-extrabold text-white leading-tight placify-login-heading">
+            Your next move,{" "}
+            <span className="gradient-text">made clearer.</span>
           </h2>
           <p className="text-slate-400 font-light text-sm leading-relaxed">
-            Placify provides authenticated student verification, connects candidates
-            directly with recruiter boards, and sends instant automated notifications.
+            Find opportunities, prepare with confidence, and keep your placement journey moving forward.
           </p>
 
-          <div className="grid grid-cols-2 gap-4 mt-4">
-            <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl">
-              <span className="text-2xl font-bold text-indigo-400 font-heading">
-                98.6%
-              </span>
-              <p className="text-[10px] text-slate-400 font-medium uppercase tracking-wider mt-1">
-                Placement efficiency
-              </p>
+          <div className="placify-login-highlights">
+            <div>
+              <span><Sparkles className="w-4 h-4" /></span>
+              <p><strong>Know your strengths</strong><small>Get a clearer view of your resume.</small></p>
             </div>
-            <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl">
-              <span className="text-2xl font-bold text-purple-400 font-heading">
-                100%
-              </span>
-              <p className="text-[10px] text-slate-400 font-medium uppercase tracking-wider mt-1">
-                Spam Protected Accounts
-              </p>
+            <div>
+              <span><CheckCircle2 className="w-4 h-4" /></span>
+              <p><strong>Keep it all in sync</strong><small>Applications and updates, together.</small></p>
             </div>
           </div>
         </div>
@@ -336,9 +327,9 @@ const LoginPage = () => {
 
               {/* Autofill Demo Credentials */}
               {authMode === "login" && (
-                <div className="mb-6 p-4 bg-indigo-500/[0.04] border border-indigo-500/10 rounded-2xl">
+                <div className="placify-demo-accounts mb-6 p-4 bg-indigo-500/[0.04] border border-indigo-500/10 rounded-2xl">
                   <span className="text-[10px] text-indigo-300 font-bold uppercase tracking-wider block mb-2">
-                    Autofill Demo Roles:
+                    Quick demo access
                   </span>
                   <div className="flex flex-wrap gap-2">
                     <button

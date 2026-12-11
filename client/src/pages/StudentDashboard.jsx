@@ -69,15 +69,15 @@ const StudentDashboard = () => {
           </div>
           <div className="w-16 h-16 rounded-full bg-slate-900 border border-white/5 flex items-center justify-center relative">
             <svg className="w-full h-full transform -rotate-90">
-              <circle cx="32" cy="32" r="28" fill="transparent" stroke="rgba(255,255,255,0.03)" strokeWidth="4" />
+              <circle cx="32" cy="32" r="28" fill="transparent" stroke="rgba(103,65,245,0.14)" strokeWidth="4" />
               <circle cx="32" cy="32" r="28" fill="transparent" stroke="url(#indigoGrad)" strokeWidth="4"
                 strokeDasharray={2 * Math.PI * 28}
                 strokeDashoffset={2 * Math.PI * 28 * (1 - completionPercentage / 100)}
                 strokeLinecap="round" />
               <defs>
                 <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#4f46e5" />
-                  <stop offset="100%" stopColor="#7c3aed" />
+                  <stop offset="0%" stopColor="#6741f5" />
+                  <stop offset="100%" stopColor="#9468ff" />
                 </linearGradient>
               </defs>
             </svg>

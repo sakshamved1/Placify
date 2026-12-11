@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
 import Navbar from './components/Navbar';
 import LandingPage from './pages/LandingPage';
@@ -35,14 +35,19 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
   return children;
 };
 
-const App = () => {
+const AppLayout = () => {
+  const { pathname } = useLocation();
+  const isPublicPage = ['/', '/login', '/verify-email', '/reset-password'].includes(pathname);
+
   return (
-    <Router>
-      <AppProvider>
-        <div className="min-h-screen flex flex-col pt-4">
-          <Navbar />
-          <main className="flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-            <Routes>
+    <div className={`min-h-screen flex flex-col ${
+      isPublicPage ? 'public-app-shell' : 'workspace-app-shell pt-4'
+    }`}>
+      <Navbar />
+      <main className={`flex-1 flex flex-col w-full mx-auto ${
+        isPublicPage ? 'public-main' : 'max-w-7xl px-4 sm:px-6 lg:px-8 mt-6'
+      }`}>
+        <Routes>
               {/* Public Routes */}
               <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage />} />
@@ -92,9 +97,17 @@ const App = () => {
 
               {/* Catch-all Redirect */}
               <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </main>
-        </div>
+        </Routes>
+      </main>
+    </div>
+  );
+};
+
+const App = () => {
+  return (
+    <Router>
+      <AppProvider>
+        <AppLayout />
       </AppProvider>
     </Router>
   );

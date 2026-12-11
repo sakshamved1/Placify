@@ -502,7 +502,7 @@ export const AppProvider = ({ children }) => {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`glass-panel p-4 rounded-xl border border-white/10 shadow-2xl flex flex-col gap-1 transition-all duration-300 transform translate-y-0 opacity-100 ${
+            className={`placify-toast glass-panel p-4 rounded-xl border border-white/10 shadow-2xl flex flex-col gap-1 transition-all duration-300 transform translate-y-0 opacity-100 ${
               toast.type === 'success'
                 ? 'border-emerald-500/20 bg-emerald-950/20'
                 : toast.type === 'error'
