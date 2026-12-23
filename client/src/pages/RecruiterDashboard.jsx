@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { Plus, Briefcase, FileText, CheckCircle2, XCircle, Search, Calendar, MapPin, DollarSign, Award, Layers, Users } from 'lucide-react';
 
 const RecruiterDashboard = () => {
-  const { user, jobs, applications, postJob, deleteJob, updateAppStatus } = useApp();
+  const { user, myJobs, applications, postJob, deleteJob, updateAppStatus } = useApp();
   
   const [activeTab, setActiveTab] = useState('applicants'); // applicants, jobs
   const [showPostModal, setShowPostModal] = useState(false);
@@ -22,8 +22,8 @@ const RecruiterDashboard = () => {
   const [reqsText, setReqsText] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Deriving metrics for Recruiter
-  const recruiterJobs = jobs.filter(j => j.postedBy?._id === user._id || j.postedBy === user._id);
+  // Deriving metrics strictly from the recruiter's own job postings
+  const recruiterJobs = myJobs.filter(j => (j.postedBy?._id || j.postedBy) === user._id);
   const jobIds = recruiterJobs.map(j => j._id);
   const recruiterApps = applications.filter(a => jobIds.includes(a.job?._id || a.job));
 
@@ -327,6 +327,7 @@ const RecruiterDashboard = () => {
                     <div className="flex justify-between items-start gap-4">
                       <h4 className="font-heading font-bold text-base text-white">{job.title}</h4>
                       <button
+                        type="button"
                         onClick={() => deleteJob(job._id)}
                         className="px-2 py-1 bg-rose-500/10 border border-rose-500/15 text-[10px] font-semibold text-rose-400 rounded-lg hover:bg-rose-500/20 transition-all"
                       >

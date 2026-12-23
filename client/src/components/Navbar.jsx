@@ -59,19 +59,19 @@ const Navbar = () => {
   const links = getLinks();
 
   return (
-    <nav className={`sticky top-4 left-0 right-0 z-40 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${
+    <nav className={`sticky top-4 left-0 right-0 z-40 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${
       isPublicPage ? 'public-nav' : user ? 'workspace-nav' : ''
     }`}>
-      <div className="glass-panel rounded-2xl border-white/10 px-6 py-3 flex items-center justify-between shadow-lg">
+      <div className="glass-panel rounded-2xl border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shadow-lg">
         
         {/* Logo */}
-          <Link to="/" className={`font-heading font-bold text-xl tracking-tight transition-all duration-300 hover:opacity-90 ${isPublicPage ? 'public-nav-brand' : ''}`}>
+          <Link to="/" className={`shrink-0 font-heading font-bold text-xl tracking-tight transition-all duration-300 hover:opacity-90 ${isPublicPage ? 'public-nav-brand' : ''}`}>
             {(isPublicPage || user) && <PlacifyMark className="placify-logo-mark" />}
             <span>Placify</span>
           </Link>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-4 mx-10">
+        <div className="hidden md:flex items-center gap-2 lg:gap-4 mx-4 lg:mx-8">
           {links.map((link) => {
             const isActive = location.pathname === link.path;
             const Icon = link.icon;
@@ -224,7 +224,10 @@ const Navbar = () => {
 
           {/* Mobile Menu Burger */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
             className="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all public-nav-toggle"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -234,8 +237,9 @@ const Navbar = () => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden mt-2 p-4 glass-panel border-white/10 rounded-2xl flex flex-col gap-2 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden mt-2.5 p-4 glass-panel border-white/10 rounded-2xl flex flex-col gap-1.5 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 nav-mobile-drawer">
           {links.map((link) => {
+            const isActive = location.pathname === link.path;
             const isHashLink = link.path.startsWith('/#');
             return (
               <Link
@@ -256,14 +260,18 @@ const Navbar = () => {
                     }
                   }
                 }}
-                className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all nav-mobile-link ${
+                  isActive
+                    ? 'is-active text-indigo-300 bg-indigo-500/10'
+                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`}
               >
                 {link.label}
               </Link>
             );
           })}
           {user ? (
-            <div className="border-t border-white/5 pt-3 mt-1 flex flex-col gap-2">
+            <div className="border-t border-white/5 pt-3 mt-1 flex flex-col gap-2 nav-mobile-footer">
               <div className="px-4 py-2 flex flex-col">
                 <span className="text-xs font-semibold text-white">{user.name}</span>
                 <span className="text-[10px] text-slate-400 capitalize">{user.role}</span>
@@ -271,7 +279,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={handleReplayTour}
-                className="w-full px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 text-left flex items-center gap-2 transition-all"
+                className="w-full px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 text-left flex items-center gap-2 transition-all nav-mobile-link"
               >
                 <CircleHelp className="w-4 h-4" /> Replay guided tour
               </button>
@@ -286,12 +294,12 @@ const Navbar = () => {
               </button>
             </div>
           ) : (
-            <div className="border-t border-white/5 pt-3 mt-1 flex flex-col gap-2">
+            <div className="border-t border-white/5 pt-3 mt-1 flex flex-col gap-2 nav-mobile-footer">
               {location.pathname !== '/' ? (
                 <Link
                   to="/"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white text-center hover:bg-white/5"
+                  className="w-full px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white text-center hover:bg-white/5 nav-mobile-link"
                 >
                   Back to home
                 </Link>
@@ -300,14 +308,14 @@ const Navbar = () => {
                   <Link
                     to="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white text-center hover:bg-white/5"
+                    className="w-full px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white text-center hover:bg-white/5 nav-mobile-link"
                   >
                     Sign In
                   </Link>
                   <Link
                     to="/login?register=true"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-center shadow-lg shadow-indigo-500/10"
+                    className="w-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-center shadow-lg shadow-indigo-500/10 public-nav-cta"
                   >
                     Get Started
                   </Link>

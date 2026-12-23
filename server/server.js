@@ -78,6 +78,7 @@ const seedDB = async () => {
 
     const userCount = await User.countDocuments();
     let recruiterId;
+    let adminId;
 
     if (userCount === 0) {
       console.log('Database empty! Seeding default mock users...');
@@ -115,14 +116,30 @@ const seedDB = async () => {
       });
 
       recruiterId = recruiter._id;
+      adminId = admin._id;
       console.log('Users seeded successfully.');
     } else {
       const recruiter = await User.findOne({ role: 'recruiter' });
+      const admin = await User.findOne({ role: 'admin' });
       recruiterId = recruiter ? recruiter._id : null;
+      adminId = admin ? admin._id : null;
+    }
+
+    const seedOwnerId = adminId || recruiterId;
+
+    // Ensure system-seeded/external jobs are owned by System Admin, not recruiters
+    if (adminId) {
+      await Job.updateMany(
+        {
+          postedBy: { $ne: adminId },
+          $or: [{ logo: { $ne: '' } }, { externalUrl: { $ne: '' } }],
+        },
+        { $set: { postedBy: adminId } }
+      );
     }
 
     const jobCount = await Job.countDocuments();
-    if (jobCount < 50 && recruiterId) {
+    if (jobCount < 50 && seedOwnerId) {
       console.log('Fewer than 50 jobs found. Clearing mock listings and seeding live Indian IT jobs...');
       // Preserve jobs that have active applications to maintain database relationships
       const activeJobIds = await Application.distinct('job');
@@ -187,7 +204,7 @@ const seedDB = async () => {
               remote: t.includes('remote') || desc.toLowerCase().includes('remote'),
               deadline: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
               experience,
-              postedBy: recruiterId,
+              postedBy: seedOwnerId,
               externalUrl: job.redirect_url || '',
             };
           });

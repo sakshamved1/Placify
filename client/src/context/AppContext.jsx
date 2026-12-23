@@ -14,6 +14,7 @@ export const AppProvider = ({ children }) => {
   const [socket, setSocket] = useState(null);
   const [notifications, setNotifications] = useState([]);
   const [jobs, setJobs] = useState([]);
+  const [myJobs, setMyJobs] = useState([]);
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [toasts, setToasts] = useState([]);
@@ -181,6 +182,7 @@ export const AppProvider = ({ children }) => {
       setSocket(null);
     }
     setNotifications([]);
+    setMyJobs([]);
     setApplications([]);
     showToast('Logged Out', 'You have been securely signed out.', 'info');
   };
@@ -245,6 +247,16 @@ export const AppProvider = ({ children }) => {
     }
   };
 
+  // Fetch Recruiter/Admin's own posted jobs
+  const fetchMyJobs = async () => {
+    try {
+      const data = await apiFetch('/api/jobs/mine');
+      setMyJobs(data);
+    } catch (err) {
+      console.error('Fetch My Jobs failed:', err);
+    }
+  };
+
   // Post Job (Recruiter / Admin)
   const postJob = async (jobData) => {
     try {
@@ -253,6 +265,7 @@ export const AppProvider = ({ children }) => {
         body: JSON.stringify(jobData),
       });
       setJobs(prev => [data, ...prev]);
+      setMyJobs(prev => [data, ...prev]);
       showToast('Job Posted', `${jobData.title} was successfully published!`, 'success');
       return data;
     } catch (err) {
@@ -261,13 +274,14 @@ export const AppProvider = ({ children }) => {
     }
   };
 
-  // Delete Job
+  // Delete Job (Admin only)
   const deleteJob = async (jobId) => {
     try {
       await apiFetch(`/api/jobs/${jobId}`, {
         method: 'DELETE',
       });
       setJobs(prev => prev.filter(j => j._id !== jobId));
+      setMyJobs(prev => prev.filter(j => j._id !== jobId));
       showToast('Job Removed', 'The job listing was deleted.', 'info');
     } catch (err) {
       showToast('Delete Failed', err.message, 'error');
@@ -430,6 +444,9 @@ export const AppProvider = ({ children }) => {
   useEffect(() => {
     if (user) {
       fetchJobs();
+      if (user.role === 'recruiter' || user.role === 'admin') {
+        fetchMyJobs();
+      }
       fetchApplications();
       fetchNotifications();
 
@@ -466,6 +483,7 @@ export const AppProvider = ({ children }) => {
         socket,
         notifications,
         jobs,
+        myJobs,
         applications,
         loading,
         toasts,
@@ -479,6 +497,7 @@ export const AppProvider = ({ children }) => {
         updateProfile,
         uploadResume,
         fetchJobs,
+        fetchMyJobs,
         postJob,
         deleteJob,
         fetchApplications,

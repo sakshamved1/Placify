@@ -51,6 +51,20 @@ router.get('/', async (req, res) => {
   }
 });
 
+// @desc    Get jobs posted by the logged-in recruiter/admin
+// @route   GET /api/jobs/mine
+// @access  Private (Recruiter or Admin only)
+router.get('/mine', protect, authorize('recruiter', 'admin'), async (req, res) => {
+  try {
+    const jobs = await Job.find({ postedBy: req.user._id })
+      .populate('postedBy', 'name email')
+      .sort({ createdAt: -1 });
+    res.json(jobs);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 // @desc    Get job by ID
 // @route   GET /api/jobs/:id
 // @access  Public
@@ -97,8 +111,8 @@ router.post('/', protect, authorize('recruiter', 'admin'), async (req, res) => {
 
 // @desc    Delete a job
 // @route   DELETE /api/jobs/:id
-// @access  Private (Recruiter who posted it, or Admin)
-router.delete('/:id', protect, async (req, res) => {
+// @access  Private (Admin, or Recruiter who posted it)
+router.delete('/:id', protect, authorize('recruiter', 'admin'), async (req, res) => {
   try {
     const job = await Job.findById(req.params.id);
 
@@ -106,8 +120,7 @@ router.delete('/:id', protect, async (req, res) => {
       return res.status(404).json({ message: 'Job not found' });
     }
 
-    // Check ownership or admin role
-    if (job.postedBy.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
+    if (req.user.role !== 'admin' && job.postedBy.toString() !== req.user._id.toString()) {
       return res.status(403).json({ message: 'Not authorized to delete this job' });
     }
 

@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { Users, Briefcase, Award, ShieldAlert, CheckCircle2, UserCheck, Shield, ChevronRight, BarChart } from 'lucide-react';
 
 const AdminDashboard = () => {
-  const { jobs, applications, fetchAllUsers } = useApp();
+  const { jobs, applications, fetchAllUsers, deleteJob } = useApp();
   const [users, setUsers] = useState([]);
   const [loadingUsers, setLoadingUsers] = useState(true);
 
@@ -161,6 +161,67 @@ const AdminDashboard = () => {
           </div>
         </div>
 
+      </div>
+
+      {/* Job Postings Moderation Table (Admin Exclusive Delete) */}
+      <div className="glass-card p-6 rounded-2xl flex flex-col gap-4 text-left">
+        <h3 className="font-heading font-bold text-white text-base pb-3 border-b border-white/5 flex items-center justify-between">
+          <span>Job Postings Directory</span>
+          <span className="px-2.5 py-0.5 rounded-lg bg-slate-900 border border-white/5 text-[9px] font-bold text-slate-400">
+            {jobs.length} Active Listings
+          </span>
+        </h3>
+
+        <div className="overflow-x-auto rounded-xl border border-white/5">
+          <table className="w-full text-xs text-left">
+            <thead className="bg-slate-950/40 border-b border-white/5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              <tr>
+                <th className="px-6 py-4">Role &amp; Company</th>
+                <th className="px-6 py-4">Posted By</th>
+                <th className="px-6 py-4">Location</th>
+                <th className="px-6 py-4">Package</th>
+                <th className="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/5">
+              {jobs.length === 0 ? (
+                <tr>
+                  <td colSpan="5" className="py-10 text-center text-slate-500">
+                    No job postings available.
+                  </td>
+                </tr>
+              ) : (
+                jobs.map((job) => (
+                  <tr key={job._id} className="hover:bg-white/[0.01] transition-colors">
+                    <td className="px-6 py-4">
+                      <div className="flex flex-col">
+                        <span className="font-bold text-white">{job.title}</span>
+                        <span className="text-[10px] text-slate-400">{job.company}</span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex flex-col">
+                        <span className="font-semibold text-slate-200">{job.postedBy?.name || 'System'}</span>
+                        <span className="text-[9px] text-slate-500">{job.postedBy?.email || ''}</span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-slate-300">{job.location}</td>
+                    <td className="px-6 py-4 text-slate-300">{job.salary}</td>
+                    <td className="px-6 py-4 text-right">
+                      <button
+                        type="button"
+                        onClick={() => deleteJob(job._id)}
+                        className="px-2.5 py-1 bg-rose-500/10 border border-rose-500/20 text-[10px] font-semibold text-rose-400 rounded-lg hover:bg-rose-500/20 transition-all"
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* User Registry Database Table */}
